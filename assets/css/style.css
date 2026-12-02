@@ -466,21 +466,43 @@ textarea {
   gap: 25px;
 }
 .portfolio {
-  height: 130px;
+  min-height: 190px;
+  padding: 24px;
   background: linear-gradient(135deg, #f2b54f, #d75a72);
   border-radius: 7px;
   color: #fff;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
-  font-weight: bold;
   transition: transform 0.2s, box-shadow 0.2s;
 }
-.portfolio span { font-size: 13px; font-weight: normal; margin-top: 8px; }
+.portfolio h3 { margin: 7px 0; font-size: 21px; }
+.portfolio p { margin: 0; line-height: 1.55; font-size: 14px; }
+.portfolio-category { font-size: 12px; font-weight: bold; letter-spacing: 0.7px; text-transform: uppercase; opacity: 0.85; }
+.portfolio-detail { font-size: 13px; font-weight: 600; margin-top: 15px; }
 .portfolio:hover { transform: translateY(-4px); box-shadow: 0 8px 18px #22113b44; }
-.portfolio-two { background: linear-gradient(135deg, #3874ba, #51398e); }
-.portfolio-three { background: linear-gradient(135deg, #009d7c, #10483d); }
+.portfolio-iot { background: linear-gradient(135deg, #3874ba, #51398e); }
+.portfolio-campus { background: linear-gradient(135deg, #009d7c, #10483d); }
+.portfolio-detail-page {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 28px;
+  margin: 38px 0;
+}
+.portfolio-banner {
+  min-height: 260px;
+  padding: 36px;
+  border-radius: 10px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+}
+.portfolio-banner h1 { margin: 8px 0; font-size: 34px; }
+.portfolio-content, .portfolio-info { padding: 24px; border: 1px solid #e5e1e9; border-radius: 10px; background: #fff; }
+.portfolio-content h2, .portfolio-info h2 { margin-top: 0; }
+.portfolio-info p { padding: 10px 0; margin: 0; border-bottom: 1px solid #eeeaf1; }
+.portfolio-info p:last-of-type { border-bottom: 0; }
 }
 .empty {
   text-align: center;
@@ -488,6 +510,8 @@ textarea {
   padding: 25px;
 }
 @media (max-width: 700px) {
+  .portfolio-detail-page { grid-template-columns: 1fr; }
+  .portfolio-banner h1 { font-size: 28px; }
   .menu {
     gap: 10px;
     font-size: 13px;

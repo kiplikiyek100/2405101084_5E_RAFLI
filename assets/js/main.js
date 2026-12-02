@@ -165,6 +165,71 @@ function renderConcertDetail() {
   `;
 }
 
+const dataPortofolio = {
+  "music-festival": {
+    kategori: "Festival Musik",
+    nama: "Music Festival 2025",
+    kelas: "portfolio-music",
+    ringkasan: "Festival musik yang menghadirkan pengalaman pertunjukan aman, tertib, dan berkesan bagi penonton.",
+    deskripsi: "Dhone.com mengelola persiapan Music Festival 2025 dari tahap konsep hingga hari pelaksanaan. Tim kami menyusun alur acara, mengoordinasikan talent dan kru produksi, serta menyiapkan sistem tiket untuk kenyamanan pengunjung.",
+    layanan: "Konsep acara, manajemen talent, panggung, sound system, ticketing, dan dokumentasi.",
+    waktu: "24 Oktober 2025",
+    lokasi: "Jakarta",
+  },
+  "iot-rumahan": {
+    kategori: "Teknologi Rumah",
+    nama: "IoT Rumahan",
+    kelas: "portfolio-iot",
+    ringkasan: "Implementasi rumah pintar untuk membuat aktivitas penghuni lebih aman, nyaman, dan efisien.",
+    deskripsi: "Proyek IoT Rumahan mengintegrasikan perangkat rumah melalui Internet of Things. Penghuni dapat mengontrol lampu dari ponsel, memantau suhu ruangan secara langsung, dan memperoleh notifikasi saat sensor keamanan mendeteksi aktivitas.",
+    layanan: "Instalasi smart lamp, sensor suhu, sensor gerak, dashboard pemantauan, dan otomasi perangkat.",
+    waktu: "Januari – Maret 2026",
+    lokasi: "Jakarta",
+  },
+  "campus-event": {
+    kategori: "Acara Kampus",
+    nama: "Campus Event",
+    kelas: "portfolio-campus",
+    ringkasan: "Acara kampus yang mempertemukan mahasiswa dalam sesi belajar, kolaborasi, dan hiburan.",
+    deskripsi: "Dhone.com mendukung pelaksanaan Campus Event dengan mengatur registrasi peserta, kebutuhan seminar, dokumentasi, dan koordinasi panitia. Setiap rangkaian acara disusun agar berjalan tepat waktu dan nyaman diikuti peserta.",
+    layanan: "Registrasi peserta, rundown acara, perlengkapan seminar, dokumentasi, dan koordinasi panitia.",
+    waktu: "12 September 2025",
+    lokasi: "Yogyakarta",
+  },
+};
+
+function renderPortfolioDetail() {
+  const target = document.getElementById("portfolio-detail");
+  if (!target) return;
+
+  const id = new URLSearchParams(location.search).get("id");
+  const portfolio = dataPortofolio[id] || dataPortofolio["iot-rumahan"];
+  document.title = `${portfolio.nama} - Portofolio Dhone`;
+  target.innerHTML = `
+    <div class="portfolio-detail-page">
+      <section>
+        <div class="portfolio-banner ${portfolio.kelas}">
+          <span class="portfolio-category">${portfolio.kategori}</span>
+          <h1>${portfolio.nama}</h1>
+          <p>${portfolio.ringkasan}</p>
+        </div>
+        <article class="portfolio-content">
+          <h2>Tentang Portofolio</h2>
+          <p>${portfolio.deskripsi}</p>
+          <h2>Layanan yang Dikerjakan</h2>
+          <p>${portfolio.layanan}</p>
+        </article>
+      </section>
+      <aside class="portfolio-info">
+        <h2>Informasi Proyek</h2>
+        <p><b>Kategori</b><br />${portfolio.kategori}</p>
+        <p><b>Waktu Pelaksanaan</b><br />${portfolio.waktu}</p>
+        <p><b>Lokasi</b><br />${portfolio.lokasi}</p>
+        <a class="btn" href="jasa-eo.html">← Kembali ke Portofolio</a>
+      </aside>
+    </div>`;
+}
+
 function getPesanan() {
   const data = localStorage.getItem("dhoneOrder");
   return data ? JSON.parse(data) : null;
@@ -334,6 +399,7 @@ document.addEventListener("DOMContentLoaded", () => {
   showConcerts("featured");
   showConcerts("concert-list");
   renderConcertDetail();
+  renderPortfolioDetail();
   renderPaymentSummary();
   renderHistory();
   cekLoginAdmin();
